@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سفر به اعماق زمین</title>
+    <style>
+        /* --- استایل‌های کلی و فونت --- */
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            margin: 0;
+            color: #333;
+            direction: rtl;
+            background-color: #f7e0d3;
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23d6a27e" fill-opacity="0.2"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* --- کانتینر اصلی سایت --- */
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border: 3px solid #795548;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* --- افکت‌های پس‌زمینه لایه لایه --- */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(135deg, rgba(235, 126, 76, 0.1), rgba(162, 106, 68, 0.1));
+            z-index: -1;
+        }
+
+        /* --- استایل صفحات مختلف --- */
+        .page {
+            display: none;
+            animation: slideIn 0.8s ease-out;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- عناوین و متن‌ها --- */
+        h1, h2 {
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 900;
+            color: #4a2c2a;
+            text-align: center;
+            border-bottom: 4px solid #bcaaa4;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        h3 {
+            color: #795548;
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        p, li {
+            line-height: 2;
+            font-size: 1.15em;
+            text-align: justify;
+        }
+        strong {
+            color: #d32f2f;
+            font-weight: 700;
+        }
+
+        /* --- فرم ثبت نام --- */
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        .registration-form input {
+            width: 80%;
+            max-width: 400px;
+            padding: 15px 20px;
+            border: 2px solid #bcaaa4;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #fcfcfc;
+            transition: all 0.3s ease;
+        }
+        .registration-form input:focus {
+            outline: none;
+            border-color: #795548;
+            box-shadow: 0 0 10px rgba(121, 85, 72, 0.2);
+        }
+
+        /* --- تصاویر --- */
+        .lesson-image {
+            display: block;
+            max-width: 85%;
+            margin: 30px auto;
+            border-radius: 20px;
+            border: 6px solid #bcaaa4;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+        .lesson-image:hover {
+            transform: scale(1.03);
+        }
+
+        /* --- دکمه‌ها --- */
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 35px;
+            border: none;
+            background-color: #795548;
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px #5d4037;
+            min-width: 180px;
+        }
+        button:hover {
+            background-color: #a1887f;
+            transform: translateY(-4px);
+            box-shadow: 0 8px #5d4037;
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #5d4037;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: 0 4px #aaa;
+        }
+        .submit-btn {
+            background-color: #d32f2f;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 6px #9a0007;
+        }
+        .submit-btn:hover {
+            background-color: #ff6e40;
+            box-shadow: 0 8px #9a0007;
+        }
+        .submit-btn:active {
+            box-shadow: 0 2px #9a0007;
+        }
+        .back-to-start-btn {
+            background-color: #2e7d32;
+            box-shadow: 0 6px #1b5e20;
+        }
+        .back-to-start-btn:hover {
+            background-color: #4caf50;
+            box-shadow: 0 8px #1b5e20;
+        }
+        .back-to-start-btn:active {
+            box-shadow: 0 2px #1b5e20;
+        }
+
+        /* --- استایل بازی جدید --- */
+        #game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #e8d9c8;
+            border-radius: 15px;
+            border: 2px dashed #795548;
+            margin-top: 20px;
+            min-height: 250px;
+            gap: 15px;
+        }
+        .layer-block {
+            padding: 15px 25px;
+            border: 2px solid #5d4037;
+            border-radius: 10px;
+            background-color: #bcaaa4;
+            color: #4a2c2a;
+            cursor: grab;
+            user-select: none;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .layer-block:active {
+            cursor: grabbing;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .drop-zone {
+            width: 80%;
+            min-height: 50px;
+            border: 2px dashed #795548;
+            border-radius: 10px;
+            background-color: #f0e6d6;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        #game-message {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #d32f2f;
+        }
+        .correct {
+            border-color: #2e7d32;
+            background-color: #e8f5e9;
+        }
+        .incorrect {
+            border-color: #d32f2f;
+            background-color: #ffebee;
+        }
+        .layer-block.dropped {
+            cursor: default;
+        }
+
+        /* --- بخش آزمون --- */
+        .quiz-question {
+            background-color: #fff8e1;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border-right: 8px solid #bcaaa4;
+            transition: all 0.3s ease;
+        }
+        .quiz-question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        .quiz-question p {
+            font-weight: bold;
+            color: #4a2c2a;
+            font-size: 1.2em;
+        }
+        .options label {
+            display: block;
+            margin: 15px 0;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+        .options label:hover {
+            color: #795548;
+        }
+        input[type="radio"] {
+            transform: scale(1.3);
+            margin-left: 10px;
+        }
+
+        #quiz-result {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #4a2c2a;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            background-color: #e8d9c8;
+            border: 2px dashed #795548;
+            animation: bounceIn 1s ease-out;
+        }
+        @keyframes bounceIn {
+            from { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- فوتر --- */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid #bcaaa4;
+            color: #777;
+            font-weight: 500;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="page1" class="page active">
+            <h1>💫 سفر به قلب سیاره زمین 💫</h1>
+            <p>سلام، دانشمند کوچک! برای شروع این ماجراجویی هیجان‌انگیز، لطفا نام خودت رو بنویس.</p>
+            <div class="registration-form">
+                <input type="text" id="firstName" placeholder="نام">
+                <input type="text" id="lastName" placeholder="نام خانوادگی">
+            </div>
+        </div>
+
+        <div id="page2" class="page">
+            <h2>🌍 راز لایه‌های زمین 🌍</h2>
+            <h3>بخش اول: ترکیب شیمیایی</h3>
+            <p>کره زمین ما مثل یک <strong>پیاز بزرگ و چند لایه</strong> است! دانشمندان بر اساس جنس مواد، زمین را به سه لایه اصلی تقسیم کرده‌اند:</p>
+            <img src="https://atlaspress.news/wp-content/uploads/%D9%84%D8%A7%DB%8C%D9%87-%D9%87%D8%A7%DB%8C-%D8%B2%D9%85%DB%8C%D9%86.jpg" alt="لایه‌های مختلف کره زمین" class="lesson-image">
+            <ul>
+                <li><strong>پوسته:</strong> این لایه‌ی نازکی است که ما رویش زندگی می‌کنیم. همه کوه‌ها، دریاها، جنگل‌ها و شهرها روی پوسته قرار دارند. گنج‌های زمین مثل نفت و گاز هم در این لایه پنهان شده‌اند.</li>
+                <li><strong>گوشته:</strong> لایه‌ی وسطی و بسیار ضخیم زمین که زیر پوسته قرار دارد. گوشته بخش اصلی زمین را تشکیل می‌دهد و جنس سنگ‌هایش با پوسته و هسته فرق دارد.</li>
+                <li><strong>هسته:</strong> <strong>قلب داغ و پرفشار زمین!</strong> هسته در دل زمین قرار گرفته و بیشتر از فلزهای سنگینی مثل **آهن و نیکل** ساخته شده است.</li>
+            </ul>
+        </div>
+
+        <div id="page3" class="page">
+            <h2>🔥 زمین از چه چیزهایی ساخته شده؟ 🔥</h2>
+            <h3>بخش دوم: حالت مواد</h3>
+            <p>دانشمندان زمین را از نظر حالت مواد (جامد، مایع یا خمیری) به پنج بخش تقسیم می‌کنند:</p>
+            <img src="https://cdn.nody.ir/files/2021/08/31/nody-%D8%AE%D9%85%DB%8C%D8%B1-%DA%A9%D8%B1%D9%87-%D8%B1%D8%A7-%D8%AA%D8%B9%D8%B1%DB%8C%D9%81-%DA%A9%D9%86%DB%8C%D8%AF-%D8%B9%D9%84%D9%88%D9%85-%D8%B4%D8%B4%D9%85-1630399826.png" alt="سنگ کره و خمیر کره" class="lesson-image">
+            <ol>
+                <li><strong>سنگ‌کُره (Lithosphere):</strong> این بخش شامل پوسته و قسمت بالایی گوشته است. ضخامتش حدود ۱۰۰ کیلومتر است و مثل یک تخته چوب روی قسمت خمیری بعدی <strong>شناور</strong> است!</li>
+                 <img src="https://s17.picofile.com/file/8417748642/2020.png" alt="حرکت سنگ کره روی خمیر کره" class="lesson-image">
+                <li><strong>خمیرکُره (Asthenosphere):</strong> این بخش حالت **خمیری** و نرم دارد و زیر سنگ‌کره است. بیشتر آتش‌فشان‌ها و زمین‌لرزه‌ها به خاطر حرکت مواد داغ در این قسمت به وجود می‌آیند.</li>
+                <img src="https://cdn.nody.ir/files/2021/08/31/nody-%D9%84%D8%A7%DB%8C%D9%87-%D9%87%D8%A7%DB%8C-%D8%AF%D8%B1%D9%88%D9%86%DB%8C-%D8%B2%D9%85%DB%8C%D9%86-%D8%B4%D8%B4%D9%85-%D8%A7%D8%A8%D8%AA%D8%AF%D8%A7%DB%8C%DB%8C-1630399837.png" alt="برش کامل لایه‌های زمین" class="lesson-image">
+                <li><strong>گوشته‌ی زیرین (Mesosphere):</strong> این بخش که زیر خمیرکره است، دوباره حالتی **جامد** و سفت دارد.</li>
+                <li><strong>هسته‌ی خارجی (Outer Core):</strong> این قسمت حالتی **مذاب (مایع)** دارد و از فلزات داغ و روان تشکیل شده.</li>
+                <li><strong>هسته‌ی داخلی (Inner Core):</strong> با اینکه از همه جا داغ‌تر است، اما به خاطر فشار بسیار زیاد، حالتی **جامد** دارد و مرکز زمین را تشکیل می‌دهد.</li>
+                 <img src="https://blog.programstore.ir/wp-content/uploads/2025/06/Earth-layers2.webp" alt="برش کامل لایه‌های زمین" class="lesson-image">
+            </ol>
+        </div>
+        
+        <div id="page4" class="page">
+            <h2>🔎 بازی مرتب‌سازی لایه‌ها 🔎</h2>
+            <p>حالا که درس رو خوب یاد گرفتی، بلوک‌های زیر رو به ترتیب **از بیرون به داخل** زمین مرتب کن!</p>
+            <div id="game-area">
+                <div class="drop-zone" id="drop-zone-1"></div>
+                <div class="drop-zone" id="drop-zone-2"></div>
+                <div class="drop-zone" id="drop-zone-3"></div>
+                <div id="layer-blocks" style="display: flex; flex-direction: row; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                    <div class="layer-block" draggable="true" id="block-outer">هسته</div>
+                    <div class="layer-block" draggable="true" id="block-crust">پوسته</div>
+                    <div class="layer-block" draggable="true" id="block-mantle">گوشته</div>
+                </div>
+                <p id="game-message">بلوک‌ها را به ترتیب در جای خود قرار دهید.</p>
+            </div>
+             <button id="restartGameBtn" onclick="restartGame()">شروع دوباره بازی</button>
+        </div>
+
+        <div id="page5" class="page">
+            <h2>🏆 آزمون قهرمان زمین‌شناسی 🏆</h2>
+            <p>حالا که به اعماق زمین سفر کردی، به این ۱۰ سوال جواب بده تا ببینیم چقدر دقت کردی!</p>
+            <form id="quizForm">
+                <div class="quiz-question">
+                    <p>۱. کدام لایه نازک‌ترین بخش زمین است و ما روی آن زندگی می‌کنیم؟</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> گوشته</label>
+                        <label><input type="radio" name="q1" value="b"> پوسته</label>
+                        <label><input type="radio" name="q1" value="c"> هسته</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>۲. کدام لایه حالت خمیری دارد و باعث آتش‌فشان‌ها می‌شود؟</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> سنگ‌کره</label>
+                        <label><input type="radio" name="q2" value="b"> هسته خارجی</label>
+                        <label><input type="radio" name="q2" value="c"> خمیرکُره</label>
+                    </div>
+                </div>
+                 <div class="quiz-question">
+                    <p>۳. کدام لایه از همه داغ‌تر است اما به دلیل فشار زیاد، جامد است؟</p>
+                     <div class="options">
+                        <label><input type="radio" name="q3" value="a"> هسته داخلی</label>
+                        <label><input type="radio" name="q3" value="b"> گوشته</label>
+                        <label><input type="radio" name="q3" value="c"> هسته خارجی</label>
+                    </div>
+                </div>
+                 <div class="quiz-question">
+                    <p>۴. سنگ‌کره روی کدام لایه شناور است؟</p>
+                     <div class="options">
+                        <label><input type="radio" name="q4" value="a"> هسته داخلی</label>
+                        <label><input type="radio" name="q4" value="b"> خمیرکره</label>
+                        <label><input type="radio" name="q4" value="c"> گوشته زیرین</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>۵. هسته زمین بیشتر از کدام دو عنصر ساخته شده است؟</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> آهن و مس</label>
+                        <label><input type="radio" name="q5" value="b"> آهن و نیکل</label>
+                        <label><input type="radio" name="q5" value="c"> طلا و نقره</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>۶. کدام لایه از نظر حالت مواد، مذاب (مایع) است؟</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> گوشته زیرین</label>
+                        <label><input type="radio" name="q6" value="b"> سنگ‌کره</label>
+                        <label><input type="radio" name="q6" value="c"> هسته خارجی</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>۷. ضخامت سنگ‌کره تقریبا چند کیلومتر است؟</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> ۵۰ کیلومتر</label>
+                        <label><input type="radio" name="q7" value="b"> ۱۰۰ کیلومتر</label>
+                        <label><input type="radio" name="q7" value="c"> ۱۰۰۰ کیلومتر</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>۸. کدام لایه، بزرگ‌ترین و ضخیم‌ترین لایه زمین است؟</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> پوسته</label>
+                        <label><input type="radio" name="q8" value="b"> گوشته</label>
+                        <label><input type="radio" name="q8" value="c"> هسته</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>۹. حرکت مواد در کدام لایه، باعث زمین‌لرزه‌ها می‌شود؟</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> خمیرکره</label>
+                        <label><input type="radio" name="q9" value="b"> گوشته زیرین</label>
+                        <label><input type="radio" name="q9" value="c"> هسته خارجی</label>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>۱۰. کدام لایه‌ها از نظر حالت مواد، جامد هستند؟</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> پوسته و گوشته</label>
+                        <label><input type="radio" name="q10" value="b"> هسته خارجی و داخلی</label>
+                        <label><input type="radio" name="q10" value="c"> سنگ‌کره، گوشته زیرین و هسته داخلی</label>
+                    </div>
+                </div>
+                <button type="button" class="submit-btn" onclick="submitQuiz()">پایان آزمون و دیدن نمره</button>
+            </form>
+            <div id="quiz-result"></div>
+        </div>
+
+        <div class="navigation-buttons">
+            <button id="prevBtn" onclick="changePage(-1)">درس قبلی</button>
+            <button id="nextBtn" onclick="changePage(1)">درس بعدی</button>
+            <button id="homeBtn" class="back-to-start-btn" style="display: none;" onclick="resetApp()">بازگشت به ابتدا</button>
+        </div>
+
+        <footer>
+            <p>طراحی و توسعه: معصومه ابراهیمی</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- کدهای جاوااسکریپت برای مدیریت سایت ---
+
+        let currentPageIndex = 1;
+        const totalPages = 5;
+        const pages = document.querySelectorAll('.page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const homeBtn = document.getElementById('homeBtn');
+        const quizForm = document.getElementById('quizForm');
+        const quizResultDiv = document.getElementById('quiz-result');
+        const firstNameInput = document.getElementById('firstName');
+        const lastNameInput = document.getElementById('lastName');
+        const gameMessage = document.getElementById('game-message');
+        const layerBlocks = document.querySelectorAll('.layer-block');
+        const dropZones = document.querySelectorAll('.drop-zone');
+        let gameActive = true;
+
+        function showPage(pageNumber) {
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            updateButtons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateButtons() {
+            prevBtn.disabled = (currentPageIndex === 1);
+            nextBtn.disabled = (currentPageIndex === totalPages);
+            homeBtn.style.display = (currentPageIndex === totalPages) ? 'inline-block' : 'none';
+        }
+
+        function changePage(direction) {
+            if (currentPageIndex === 1 && direction > 0) {
+                if (firstNameInput.value.trim() === "") {
+                    alert("لطفاً نام خود را وارد کنید.");
+                    return;
+                }
+            }
+            
+            currentPageIndex += direction;
+            if (currentPageIndex < 1) currentPageIndex = 1;
+            if (currentPageIndex > totalPages) currentPageIndex = totalPages;
+            
+            showPage(currentPageIndex);
+        }
+
+        function submitQuiz() {
+            const correctAnswers = {
+                q1: 'b', q2: 'c', q3: 'a', q4: 'b', q5: 'b',
+                q6: 'c', q7: 'b', q8: 'b', q9: 'a', q10: 'c'
+            };
+            let score = 0;
+            
+            const allAnswered = Object.keys(correctAnswers).every(q => quizForm.querySelector(`input[name="${q}"]:checked`));
+            if (!allAnswered) {
+                alert("لطفاً به همه‌ی سوالات جواب بده!");
+                return;
+            }
+
+            Object.keys(correctAnswers).forEach(q => {
+                if (quizForm.querySelector(`input[name="${q}"]:checked`).value === correctAnswers[q]) {
+                    score++;
+                }
+            });
+
+            let resultMessage = `آفرین! نمره شما: ${score} از ۱۰`;
+            if (score === 10) {
+                resultMessage += " 🎉 تو یک زمین‌شناس واقعی هستی! نمرت عالیه! 🎉";
+            } else if (score >= 8) {
+                resultMessage += " 👏 فوق‌العاده‌ای! فقط چندتا اشتباه کوچیک داشتی. 👏";
+            } else if (score >= 5) {
+                resultMessage += " 👍 خوب بود! با یک بار مرور دیگه، نمره‌ات بهتر هم میشه. 👍";
+            } else {
+                resultMessage += " 🧐 اشکالی نداره! باید درس رو یک بار دیگه با دقت بخونی. 🧐";
+            }
+            
+            quizResultDiv.innerText = resultMessage;
+        }
+
+        function resetApp() {
+            // بازگرداندن همه چیز به حالت اولیه
+            currentPageIndex = 1;
+            showPage(currentPageIndex);
+            
+            // پاک کردن فرم ثبت‌نام
+            firstNameInput.value = "";
+            lastNameInput.value = "";
+
+            // پاک کردن فرم آزمون
+            const radioButtons = quizForm.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => radio.checked = false);
+            quizResultDiv.innerText = "";
+            
+            // بازنشانی بازی
+            restartGame();
+        }
+
+        // --- کدهای مربوط به بازی جدید ---
+        const correctOrder = ['پوسته', 'گوشته', 'هسته']; // تغییر به 3 لایه اصلی
+
+        function checkGameCompletion() {
+            let correctCount = 0;
+            dropZones.forEach((zone, index) => {
+                const block = zone.querySelector('.layer-block');
+                if (block && block.textContent.trim() === correctOrder[index]) {
+                    correctCount++;
+                    zone.classList.remove('incorrect');
+                    zone.classList.add('correct');
+                } else {
+                    zone.classList.remove('correct');
+                    if (block) {
+                        zone.classList.add('incorrect');
+                    }
+                }
+            });
+
+            if (correctCount === correctOrder.length) {
+                gameMessage.innerText = "🎉 آفرین! ترتیب لایه‌ها کاملا درسته! 🎉";
+                gameMessage.style.color = '#2e7d32';
+                gameActive = false;
+                layerBlocks.forEach(block => block.draggable = false);
+            } else if (Array.from(dropZones).every(zone => zone.querySelector('.layer-block'))) {
+                // اگر همه جایگاه‌ها پر شده ولی ترتیب صحیح نیست
+                gameMessage.innerText = "🤔 ترتیب لایه‌ها صحیح نیست. دوباره تلاش کن! 🤔";
+                gameMessage.style.color = '#d32f2f';
+            }
+        }
+
+        layerBlocks.forEach(block => {
+            block.addEventListener('dragstart', (e) => {
+                if (gameActive) {
+                    e.dataTransfer.setData('text/plain', e.target.id);
+                    // اضافه کردن کلاس برای استایل در حین کشیدن
+                    setTimeout(() => e.target.classList.add('dragging'), 0);
+                }
+            });
+            block.addEventListener('dragend', (e) => {
+                e.target.classList.remove('dragging');
+            });
+        });
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault(); // برای اجازه دادن به Drop
+                // اگر ناحیه خالی است یا در حال حاظر همان بلاک در آنجا نیست، هایلایت کن
+                if (zone.children.length === 0 || e.dataTransfer.getData('text/plain') === zone.children[0]?.id) {
+                     zone.style.backgroundColor = '#d3c6bb'; // رنگ پس زمینه هنگام کشیدن روی منطقه
+                }
+            });
+            zone.addEventListener('dragleave', (e) => {
+                zone.style.backgroundColor = ''; // بازگشت به رنگ اصلی
+            });
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.style.backgroundColor = ''; // بازگشت به رنگ اصلی
+
+                if (!gameActive) return;
+
+                const draggedId = e.dataTransfer.getData('text/plain');
+                const draggedElement = document.getElementById(draggedId);
+
+                // اگر ناحیه دراپ خالی نیست، بلاک موجود را به سورس برگردان
+                if (zone.children.length > 0 && zone.children[0].classList.contains('layer-block')) {
+                    const existingBlock = zone.children[0];
+                    if (existingBlock.id !== draggedId) { // اگر بلاک جدیدی روی بلاک قبلی دراپ می‌شود
+                        document.getElementById('layer-blocks').appendChild(existingBlock);
+                        existingBlock.classList.remove('dropped');
+                        existingBlock.style.order = ''; // برای حذف ترتیب احتمالی در flex
+                    }
+                }
+
+                if (draggedElement && draggedElement.parentNode !== zone) { // فقط در صورتی که عنصر از یک والد دیگر منتقل شده باشد
+                    zone.appendChild(draggedElement);
+                    draggedElement.classList.add('dropped');
+                    draggedElement.draggable = false; // بعد از دراپ دیگر قابل کشیدن نیست مگر اینکه ریست شود
+                    checkGameCompletion();
+                } else if (draggedElement && draggedElement.parentNode === zone) {
+                    // اگر عنصر روی خودش دراپ شد، تغییری ایجاد نکن و فقط وضعیت را چک کن
+                    checkGameCompletion();
+                }
+            });
+        });
+
+        // اضافه کردن قابلیت دراپ به کانتینر اصلی بلوک‌ها (برای برگرداندن به حالت اولیه)
+        document.getElementById('layer-blocks').addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.currentTarget.style.backgroundColor = '#f0f0f0';
+        });
+        document.getElementById('layer-blocks').addEventListener('dragleave', (e) => {
+            e.currentTarget.style.backgroundColor = '';
+        });
+        document.getElementById('layer-blocks').addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.currentTarget.style.backgroundColor = '';
+
+            if (!gameActive) return;
+
+            const draggedId = e.dataTransfer.getData('text/plain');
+            const draggedElement = document.getElementById(draggedId);
+
+            if (draggedElement && draggedElement.parentNode.classList.contains('drop-zone')) {
+                // اگر از یک drop-zone به layer-blocks برمی‌گردد
+                document.getElementById('layer-blocks').appendChild(draggedElement);
+                draggedElement.classList.remove('dropped');
+                draggedElement.draggable = true; // دوباره قابل کشیدن شود
+                checkGameCompletion(); // دوباره وضعیت بازی را چک کن
+            }
+        });
+
+
+        function restartGame() {
+            gameActive = true;
+            gameMessage.innerText = "بلوک‌ها را به ترتیب در جای خود قرار دهید.";
+            gameMessage.style.color = '#d32f2f';
+            
+            const blocksContainer = document.getElementById('layer-blocks');
+            dropZones.forEach(zone => {
+                zone.classList.remove('correct', 'incorrect');
+                zone.style.backgroundColor = ''; // ریست کردن رنگ پس زمینه
+                // اگر بلاکی در drop-zone هست، آن را به blocksContainer برگردان
+                const block = zone.querySelector('.layer-block');
+                if (block) {
+                    blocksContainer.appendChild(block);
+                    block.classList.remove('dropped');
+                    block.draggable = true; // دوباره قابل کشیدن شود
+                }
+            });
+            // مطمئن شوید همه بلاک‌ها در blocksContainer هستند و قابل کشیدن هستند
+            layerBlocks.forEach(block => {
+                if (!blocksContainer.contains(block)) {
+                    blocksContainer.appendChild(block);
+                }
+                block.draggable = true;
+                block.classList.remove('dropped');
+            });
+
+            // برای اطمینان از قرارگیری تصادفی یا مرتب بلوک‌ها در شروع بازی
+            // const shuffledBlocks = Array.from(blocksContainer.children).sort(() => Math.random() - 0.5);
+            // shuffledBlocks.forEach(block => blocksContainer.appendChild(block));
+        }
+
+        showPage(currentPageIndex);
+    </script>
+</body>
+</html>
